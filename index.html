@@ -166,9 +166,12 @@ a:focus-visible,.btn:focus-visible,.tag:focus-visible{outline:3px solid var(--re
 .contact p.sub{max-width:32em;margin:22px auto 0;color:var(--mut);font-size:18px}
 .contact .cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
 footer{background:var(--paper);color:var(--ink);position:relative;margin-top:110px;padding:70px 0 28px}
-.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:860px;margin:0 auto}
+.fcard{border:1.5px solid var(--ink);padding:18px 20px;background:#fff;text-align:left}
+.frow{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.frow .copy{margin-left:0;flex:none}
 .fgrid h4{margin:0 0 8px;font:800 13px "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#6b6862}
-.fgrid a{text-decoration:none;font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.fgrid a{text-decoration:none;font-weight:700;font-size:clamp(15px,1.6vw,18px);overflow-wrap:anywhere;min-width:0}
 .fgrid a:hover{color:var(--red)}
 .copy{color:var(--ink);margin-left:8px;min-height:36px;padding:0 12px;border:1.5px solid var(--ink);background:none;font:700 12px "Inter Tight",sans-serif;cursor:pointer;text-transform:uppercase}
 .fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:40px;padding-top:18px;border-top:1.5px solid rgba(0,0,0,.15);font-size:14px;color:#6b6862}
@@ -660,6 +663,7 @@ a.yt{text-decoration:none;color:#fff}
 .mfoot{margin-top:28px;color:var(--grey);font-size:14px}
 body.mopen{overflow:hidden}
 @media(max-width:700px){.burger{display:block}.nav .btn{display:none}}
+.cmgrid:not(.photos) .cmitem:has(.slot[style*="16/9"]){grid-column:span 2}
 </style>
 </head>
 <body>
@@ -945,9 +949,8 @@ body.mopen{overflow:hidden}
     <div class="tear top" data-c="#0e0e0e" data-flip="1"></div>
     <div class="wrap">
       <div class="fgrid">
-        <div><h4>Email</h4><a href="mailto:francoisranola15@gmail.com">francoisranola15@gmail.com</a><button class="copy" data-c="francoisranola15@gmail.com">Copy</button></div>
-        <div><h4>Phone</h4><a href="tel:+639997153077">+63 999 715 3077</a><button class="copy" data-c="+639997153077">Copy</button></div>
-        <div><h4>Socials</h4><div class="socials"><a href="https://www.youtube.com/@FrankuGG" target="_blank" rel="noopener" aria-label="YouTube, FrankuGG">YT</a><a href="https://www.facebook.com/3SHOTANGLE" target="_blank" rel="noopener" aria-label="Facebook, 3 Shot Angle">FB</a></div></div>
+        <div class="fcard"><h4>Email</h4><div class="frow"><a href="mailto:francoisranola15@gmail.com">francoisranola15@gmail.com</a><button class="copy" data-c="francoisranola15@gmail.com">Copy</button></div></div>
+        <div class="fcard"><h4>Phone</h4><div class="frow"><a href="tel:+639997153077">+63 999 715 3077</a><button class="copy" data-c="+639997153077">Copy</button></div></div>
       </div>
       <div class="fbot"><span>© 2026 Francois Juaquin Rañola</span><span>Lucban, Quezon, Philippines</span></div>
     </div>
@@ -986,7 +989,7 @@ for(const t of document.querySelectorAll('.tear')){
 const mk=(n,base)=>Array.from({length:n},(_,i)=>({t:`${base} ${String(i+1).padStart(2,'0')}`,src:''}));
 const C={
  goodo:{co:'Goodo Studios',items:[
-  {k:'gv',t:'Video Ads',ar:'9/16',kind:'v',cls:'',list:[{t:'Loop, earplugs UGC ad',src:'media/goodo/va-loop.mp4'},{t:'Lum, electrolytes ad',src:'media/goodo/va-lum.mp4'},{t:'Imagitime, personalised books',src:'media/goodo/va-imagitime.mp4'},{t:'Bedding and skin ad',src:'media/goodo/va-bedding.mp4'},{t:'Pela, phone case and grip',src:'media/goodo/va-pela.mp4'},{t:'Smokeshow, summer hosting',src:'media/goodo/va-smokeshow.mp4'},{t:'Royo Bread, lunch-break UGC',src:'media/goodo/va-royo.mp4'},{t:'Muscle recovery tool ad',src:'media/goodo/va-recovery.mp4'}]},
+  {k:'gv',t:'Video Ads',ar:'9/16',kind:'v',cls:'',list:[{t:'Loop, earplugs UGC ad',src:'media/goodo/va-loop.mp4'},{t:'Lum, electrolytes ad',src:'media/goodo/va-lum.mp4'},{t:'Imagitime, personalised books',src:'media/goodo/va-imagitime.mp4'},{t:'Bedding and skin ad',src:'media/goodo/va-bedding.mp4'},{t:'Pela, phone case and grip',src:'media/goodo/va-pela.mp4'},{t:'Smokeshow, summer hosting',src:'media/goodo/va-smokeshow.mp4'},{t:'Royo Bread, lunch-break UGC',src:'media/goodo/va-royo.mp4'},{t:'Muscle recovery tool ad',src:'media/goodo/va-recovery.mp4'},{t:'Batch, wellness gummies',src:'media/goodo/va-batch.mp4'},{t:'Patches vs pills, wellness ad',src:'media/goodo/va-patches.mp4'},{t:'Prebiotic gut-health drink',src:'media/goodo/va-gut.mp4'},{t:'Felt cat cave',src:'media/goodo/va-catcave.mp4'},{t:'Everdries, leakproof boxer briefs',src:'media/goodo/va-everdries.mp4'},{t:'Stash box, creator review',src:'media/goodo/va-stashbox.mp4'},{t:'Instant pop-up tent',src:'media/goodo/va-tent.mp4'},{t:'The Uzzle, family board game',src:'media/goodo/va-uzzle.mp4'},{t:'Bartesian, the easiest cocktail',src:'media/goodo/va-bartesian.mp4',ar:'16/9'}]},
   {k:'gg',t:'Graphic Design',ar:'4/5',kind:'i',cls:'light',photos:2,list:[{"t": "Cane Masters, American craftsmanship", "src": "media/goodo/gd-01.jpg", "ar": "1080/1080"}, {"t": "Bartesian, no expertise required", "src": "media/goodo/gd-02.jpg", "ar": "1080/1350"}, {"t": "Barrière, NAD+ patches", "src": "media/goodo/gd-03.jpg", "ar": "1080/1350"}, {"t": "Smokeshow, caution ad", "src": "media/goodo/gd-04.jpg", "ar": "759/1350"}, {"t": "Sans, odor-eliminating purifier", "src": "media/goodo/gd-05.jpg", "ar": "759/1350"}, {"t": "Velora, press quote ad", "src": "media/goodo/gd-06.jpg", "ar": "759/1350"}]},
   {k:'gm',t:'Motion Graphics',ar:'9/16',kind:'v',cls:'redbg',list:[{t:'Sans, Black Friday 35% off bundle',src:'media/goodo/mg-01.mp4'},{t:'Sans, $140 off split-screen',src:'media/goodo/mg-02.mp4'},{t:'Sans, cover every corner',src:'media/goodo/mg-03.mp4'},{t:'Sans, water purifier reveal',src:'media/goodo/mg-04.mp4'},{t:'Sans, purifier feature carousel',src:'media/goodo/mg-05.mp4'},{t:'Sans, quietest air purifier',src:'media/goodo/mg-06.mp4'}]}]},
 
