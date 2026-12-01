@@ -664,6 +664,13 @@ a.yt{text-decoration:none;color:#fff}
 body.mopen{overflow:hidden}
 @media(max-width:700px){.burger{display:block}.nav .btn{display:none}}
 .cmgrid:not(.photos) .cmitem:has(.slot[style*="16/9"]){grid-column:span 2}
+
+.vrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.vcard{display:grid;aspect-ratio:16/9;width:100%;border-radius:14px;border:0;text-decoration:none;color:#fff;cursor:pointer;overflow:hidden}
+.vcard>div{align-self:end;padding-bottom:16px}
+.vcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vlocal.playing .ytshade,.vlocal.playing>div,.vlocal.playing .badge{display:none}
+@media(max-width:700px){.vrow{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -829,7 +836,10 @@ body.mopen{overflow:hidden}
         <a class="slot yt" href="https://www.facebook.com/share/v/1CPrA2Qu8g/" target="_blank" rel="noopener" data-cur="Play" aria-label="Watch the Capture the Beat music photography seminar video on Facebook"><img src="media/pv/seminar-music-photo.jpg" alt=""><span class="ytshade"></span><span class="badge">Event film</span><div><span class="ic"></span><b>Capture the Beat</b><i>Music photography seminar · Facebook ↗</i></div></a>
       </div>
     </div>
-    <a class="slot yt wide rv" href="https://www.facebook.com/share/v/1GRgsKxY2b/" target="_blank" rel="noopener" data-cur="Play" aria-label="Watch the BMMA Film Fest 2023 teaser on Facebook"><img src="media/pv/filmfest.jpg" alt=""><span class="ytshade"></span><span class="badge">Teaser</span><div><span class="ic"></span><b>BMMA Film Fest 2023</b><i>Teaser · STI College Lucena · Facebook ↗</i></div></a>
+    <div class="vrow rv">
+      <div class="slot yt vcard vlocal" data-cur="Play" role="button" tabindex="0" aria-label="Play the 8BitDo controller product video"><video src="media/pv/8bitdo.mp4" poster="media/pv/8bitdo.jpg" muted loop playsinline preload="none"></video><span class="ytshade"></span><span class="badge">Product video</span><div><span class="ic"></span><b>8BitDo controller</b><i>Product film · Shot &amp; edited · Tap to play with sound</i></div></div>
+      <a class="slot yt vcard" href="https://www.facebook.com/share/v/1GRgsKxY2b/" target="_blank" rel="noopener" data-cur="Play" aria-label="Watch the BMMA Film Fest 2023 teaser on Facebook"><img src="media/pv/filmfest.jpg" alt=""><span class="ytshade"></span><span class="badge">Teaser</span><div><span class="ic"></span><b>BMMA Film Fest 2023</b><i>Teaser · STI College Lucena · Facebook ↗</i></div></a>
+    </div>
   </div>
 </section>
 
@@ -1103,6 +1113,13 @@ document.getElementById('phones').innerHTML=CR.map((x,n)=>`<figure class="phone 
 /* proof marquee */
 {const P=[...PH.slice(0,6),...[{"src": "media/japan/jp-01.jpg", "t": "Shinjuku after dark", "w": 900, "h": 1600}, {"src": "media/japan/jp-02.jpg", "t": "Fuji through red maple", "w": 900, "h": 1600}, {"src": "media/japan/jp-03.jpg", "t": "Tokyo Tower at night", "w": 900, "h": 1600}, {"src": "media/japan/jp-04.jpg", "t": "Kaminarimon, Asakusa", "w": 1600, "h": 900}, {"src": "media/japan/jp-05.jpg", "t": "Five-storey pagoda, Senso-ji", "w": 900, "h": 1600}, {"src": "media/japan/jp-06.jpg", "t": "Kannon-dori arcade", "w": 900, "h": 1600}, {"src": "media/japan/jp-07.jpg", "t": "Late-night walk-by", "w": 900, "h": 1600}, {"src": "media/japan/jp-08.jpg", "t": "Godzilla over Kabukicho", "w": 900, "h": 1600}, {"src": "media/japan/jp-09.jpg", "t": "Crosswalk, Shinjuku", "w": 900, "h": 1600}, {"src": "media/japan/jp-10.jpg", "t": "Shibuya from above", "w": 1067, "h": 1600}, {"src": "media/japan/jp-11.jpg", "t": "Shibuya Scramble", "w": 1600, "h": 900}, {"src": "media/japan/jp-12.jpg", "t": "Meiji Jingu torii", "w": 1600, "h": 900}, {"src": "media/japan/jp-13.jpg", "t": "Fuji over Lawson", "w": 1600, "h": 900}, {"src": "media/japan/jp-14.jpg", "t": "Fuji and flower fields", "w": 1600, "h": 900}, {"src": "media/japan/jp-15.jpg", "t": "Fuji across the lake", "w": 1600, "h": 900}, {"src": "media/japan/jp-16.jpg", "t": "Nemophila", "w": 900, "h": 1600}, {"src": "media/japan/jp-17.jpg", "t": "Kitaguchi Hongu Fuji Sengen shrine", "w": 900, "h": 1600}, {"src": "media/japan/jp-18.jpg", "t": "Red torii in the cedars", "w": 900, "h": 1600}].slice(0,4),...GDX.slice(0,2),...PH.slice(11,17)].map(x=>x.src);const row=P.map(s=>`<img src="${s}" alt="" loading="lazy">`).join('');document.getElementById('proof').innerHTML=`<div class="pr">${row}${row}</div>`;}
 
+
+/* local product video: hover preview, click to play with sound */
+for(const c of document.querySelectorAll('.vlocal')){const v=c.querySelector('video');
+ c.addEventListener('pointerenter',()=>{if(!c.classList.contains('playing')&&!rm){v.muted=true;v.play().catch(()=>{});}});
+ c.addEventListener('pointerleave',()=>{if(!c.classList.contains('playing'))v.pause();});
+ const go=()=>{if(c.classList.contains('playing'))return;c.classList.add('playing');v.muted=false;v.loop=false;v.controls=true;v.currentTime=0;v.play().catch(()=>{});};
+ c.addEventListener('click',go);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});}
 /* youtube facades: click to load */
 for(const yb of document.querySelectorAll('.yt[data-yt]'))yb.addEventListener('click',()=>{const id=yb.dataset.yt;yb.outerHTML=`<div class="ytwrap${yb.dataset.short?' tall':''}"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${yb.getAttribute('aria-label').replace('Play the ','')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;});
 /* japan collection */
