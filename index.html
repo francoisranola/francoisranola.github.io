@@ -182,6 +182,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-si
 
 .frame::before,.frame::after{z-index:3}
 .frame.has>div{display:none}
+.reelplay{position:absolute;inset:0;z-index:4;background:none;border:0;cursor:pointer;display:grid;place-items:center}
+.reelplay .play{margin:0;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+#reelvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card{cursor:pointer}
 .badge{position:absolute;z-index:3;top:12px;right:12px;background:rgba(0,0,0,.6);color:#fff;font:600 13px Archivo,sans-serif;padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums;display:flex;gap:6px;align-items:center}
 .badge::before{content:"";border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
@@ -233,17 +236,17 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-si
 
 <div class="ticker" aria-hidden="true"><div id="tk"><span>Photography</span><i></i><span>Videography</span><i></i><span>Editing</span><i></i><span>Motion graphics</span><i></i><span>GFX</span><i></i><span>Social media</span><i></i></div></div>
 <section class="band" id="reel"><div class="wrap reel">
-  <div class="frame rv" style="aspect-ratio:16/9" id="reelframe"><div class="scan"></div><span class="rec">REC</span><span class="rtc" id="rtc">00:00:00:00</span><div><div class="play"></div><b>Video intro</b><p class="ft">Showreel, 16:9</p></div></div>
+  <div class="frame rv" style="aspect-ratio:16/9" id="reelframe"><div class="scan"></div><span class="rec">REC</span><span class="rtc" id="rtc">00:00:00:00</span><video src="media/v-shortfilm.mp4" poster="media/v-shortfilm.jpg" muted loop playsinline preload="none" id="reelvid"></video><button class="reelplay" id="reelplay" aria-label="Watch the short film with sound"><span class="play"></span></button></div>
   <div>
-    <h2>Showreel</h2>
-    <p class="mut" style="margin-top:14px">A quick cut across photography, video, editing and GFX. Every frame on this page is something I shot, edited or designed.</p>
+    <h2>Featured short</h2>
+    <p class="mut" style="margin-top:14px">A cinematic short I shot and edited: night streets, a skateboard and a figure in a red hoodie. Tap play to watch it with sound. A full showreel is on the way.</p>
   </div>
 </div></section>
 
 <section class="band" id="work"><div class="wrap">
-  <div class="rv sechead">
+  <div class="rv sechead" id="wchips-wrap">
     <div><h2>Selected work</h2><p class="mut" style="margin-top:10px;max-width:36em">Paid social ads I edited and designed at Goodo Studios for US brands. Tap any piece to watch it with sound.</p></div>
-    <div class="chips" role="group" aria-label="Filter work">
+    <div class="chips" role="group" aria-label="Filter work" id="wchips">
       <button class="chip" aria-pressed="true" data-f="all">All</button><button class="chip" aria-pressed="false" data-f="Video ads">Video ads</button><button class="chip" aria-pressed="false" data-f="Static ads">Static ads</button>
     </div>
   </div>
@@ -251,8 +254,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-si
 </div></section>
 
 <section class="band" id="personal" style="padding-top:0"><div class="wrap">
-  <div class="rv sechead"><div><h2>Personal projects</h2><p class="note">Photos and clips from these are going up next.</p></div></div>
-  <div class="plist" id="plist"></div>
+  <div class="rv sechead"><div><h2>Photography and personal work</h2><p class="mut" style="margin-top:10px;max-width:36em">Japan, Singapore, Pahiyas in Lucban, portraits and street shots, plus films, stream branding and Kalye Bayani, my thesis game.</p></div>
+    <div class="chips" role="group" aria-label="Filter personal work" id="pchips"><button class="chip" aria-pressed="true" data-f="all">All</button><button class="chip" aria-pressed="false" data-f="Photography">Photography</button><button class="chip" aria-pressed="false" data-f="Film and motion">Film and motion</button><button class="chip" aria-pressed="false" data-f="Design">Design</button></div></div>
+  <div class="works" id="pworks"></div>
 </div></section>
 
 <section class="band dark" id="clients"><div class="wrap">
@@ -362,39 +366,80 @@ const works=[
  {t:'Cane Masters',s:'Static ad, built to last',c:'Static ads',a:'s',src:'media/g-cane-last.jpg'}
 ];
 const isV=src=>/\.mp4$/i.test(src);
-const media=w=>!w.src?'':(isV(w.src)?`<video src="${w.src}" poster="${w.src.replace('.mp4','.jpg')}" muted loop playsinline preload="none"></video><span class="badge">${w.d||''}</span>`:`<img src="${w.src}" alt="${w.t}, ${w.s}" loading="lazy"><span class="badge img">Static</span>`);
-const frame=(w,label)=>`<div class="frame${w.src?' has':''}" style="aspect-ratio:${R[w.a]}">${media(w)}<div><b>${label}</b><p class="ft">${w.a==='r'?'Reel 9:16':w.a==='v'?'Video 16:9':w.a==='s'?'Design 1:1':'Photo 4:5'}</p></div></div>`;
-const wEl=document.getElementById('works');
-let shown=works;
-const vio=('IntersectionObserver' in window)?new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting&&!rm0){v.play().catch(()=>{});}else v.pause();}},{threshold:.45}):null;
+const media=w=>!w.src?'':(isV(w.src)?`<video src="${w.src}" poster="${w.src.replace('.mp4','.jpg')}" muted loop playsinline preload="none"></video><span class="badge">${w.d||''}</span>`:`<img src="${w.src}" alt="${w.t}, ${w.s}" loading="lazy">`);
+const frame=(w,label)=>`<div class="frame${w.src?' has':''}" style="aspect-ratio:${w.ar||R[w.a]}">${media(w)}<div><b>${label}</b><p class="ft">${w.a==='r'?'Reel 9:16':w.a==='v'?'Video 16:9':w.a==='s'?'Design 1:1':'Photo 4:5'}</p></div></div>`;
 const rm0=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const draw=f=>{shown=works.filter(w=>f==='all'||w.c===f);wEl.innerHTML=shown.map((w,i)=>`<figure class="card rv" style="--i:${i%4}" data-i="${i}" tabindex="0" role="button" aria-label="Open ${w.t}, ${w.s}">${frame(w,w.t)}<figcaption><b>${w.t}</b><span>${w.s}</span></figcaption></figure>`).join('');if(vio)for(const v of wEl.querySelectorAll('video'))vio.observe(v);};
-draw('all');
-for(const b of document.querySelectorAll('.chip'))b.addEventListener('click',()=>{for(const o of document.querySelectorAll('.chip'))o.setAttribute('aria-pressed',o===b);draw(b.dataset.f);for(const c of wEl.querySelectorAll('.rv'))c.classList.add('on');});
-
+const vio=('IntersectionObserver' in window)?new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting&&!rm0){v.play().catch(()=>{});}else v.pause();}},{threshold:.45}):null;
+const personal=[
+ {c:"Photography",t:"Shibuya from above",s:"Japan, 2026",src:"media/p-japan-shibuya.jpg",ar:"1200/800"},
+ {c:"Photography",t:"Cloud Forest",s:"Singapore",src:"media/p-sg-cloudforest.jpg",ar:"675/1200"},
+ {c:"Photography",t:"Pahiyas Festival",s:"Lucban, 2022",src:"media/p-pahiyas-sign.jpg",ar:"1200/675"},
+ {c:"Film and motion",t:"Short film",s:"Shot and edited, 0:44",src:"media/v-shortfilm.mp4",ar:"16/9",d:"0:44"},
+ {c:"Photography",t:"Portrait",s:"Make-up line pictorial",src:"media/p-portrait-1.jpg",ar:"675/1200"},
+ {c:"Photography",t:"Shibuya Crossing",s:"Japan, 2026",src:"media/p-japan-crossing.jpg",ar:"675/1200"},
+ {c:"Design",t:"Kalye Bayani",s:"Thesis game, title screen",src:"media/d-kb-logo.jpg",ar:"1200/675"},
+ {c:"Photography",t:"Car pictorial",s:"Isuzu D-Max at dusk",src:"media/p-car-2.jpg",ar:"1200/675"},
+ {c:"Photography",t:"Universal Studios",s:"Singapore",src:"media/p-sg-universal.jpg",ar:"675/1200"},
+ {c:"Photography",t:"Kiping lights",s:"Pahiyas, 2022",src:"media/p-pahiyas-lights.jpg",ar:"675/1200"},
+ {c:"Film and motion",t:"FrankuGG intro",s:"Stream intro, motion graphics",src:"media/v-frankugg-intro.mp4",ar:"16/9",d:"0:09"},
+ {c:"Photography",t:"Flat lay",s:"Product styling",src:"media/p-flatlay-1.jpg",ar:"1200/792"},
+ {c:"Photography",t:"Street, Shibuya",s:"Japan, 2026",src:"media/p-japan-street.jpg",ar:"675/1200"},
+ {c:"Design",t:"Oreo",s:"Product poster",src:"media/d-oreo.jpg",ar:"1000/1000"},
+ {c:"Photography",t:"Portrait",s:"Make-up line pictorial",src:"media/p-portrait-2.jpg",ar:"675/1200"},
+ {c:"Photography",t:"S.E.A. Aquarium",s:"Singapore",src:"media/p-sg-aquarium.jpg",ar:"675/1200"},
+ {c:"Design",t:"Kalye Bayani",s:"Character select screen",src:"media/d-kb-select.jpg",ar:"1200/675"},
+ {c:"Photography",t:"Car pictorial",s:"Portrait with the truck",src:"media/p-car-1.jpg",ar:"1200/675"},
+ {c:"Photography",t:"Sunflower",s:"Street photography",src:"media/p-street-sunflower.jpg",ar:"1200/675"},
+ {c:"Film and motion",t:"School short",s:"Shot and edited, 0:33",src:"media/v-schoolshort.mp4",ar:"16/9",d:"0:33"},
+ {c:"Photography",t:"Center Gai crowd",s:"Japan, 2026",src:"media/p-japan-crowd.jpg",ar:"675/1200"},
+ {c:"Design",t:"Spectre Divide",s:"Rank-up graphic",src:"media/d-spectre.jpg",ar:"1080/1080"},
+ {c:"Photography",t:"2022 rally",s:"Event coverage, Lucban",src:"media/p-rally-2.jpg",ar:"675/1200"},
+ {c:"Photography",t:"Singapore Flyer",s:"Singapore",src:"media/p-sg-flyer.jpg",ar:"675/1200"},
+ {c:"Photography",t:"Coffee Terminal",s:"Grand opening",src:"media/p-coffee.jpg",ar:"1200/675"},
+ {c:"Design",t:"Stream thumbnail",s:"YouTube thumbnail",src:"media/d-thumb.jpg",ar:"1200/675"},
+ {c:"Photography",t:"Pahiyas house",s:"Lucban, 2022",src:"media/p-pahiyas-house.jpg",ar:"675/1200"},
+ {c:"Photography",t:"Night sky",s:"Street photography",src:"media/p-street-night.jpg",ar:"1200/800"},
+ {c:"Design",t:"Kalye Bayani",s:"In-game screen",src:"media/d-kb-game.jpg",ar:"1200/675"},
+ {c:"Photography",t:"Portrait",s:"Make-up line pictorial",src:"media/p-portrait-3.jpg",ar:"1200/675"},
+ {c:"Film and motion",t:"FrankuGG logo sting",s:"Logo animation",src:"media/v-frankugg-logo.mp4",ar:"16/9",d:"0:05"},
+ {c:"Photography",t:"Tower, Tokyo",s:"Japan, 2026",src:"media/p-japan-tower.jpg",ar:"675/1200"},
+ {c:"Design",t:"\u201cLife\u201d",s:"Single cover art",src:"media/d-life.jpg",ar:"1080/1080"},
+ {c:"Photography",t:"Flat lay",s:"Creator gear",src:"media/p-flatlay-2.jpg",ar:"1200/800"},
+ {c:"Photography",t:"2022 rally",s:"Event coverage, Lucban",src:"media/p-rally-1.jpg",ar:"1200/675"},
+ {c:"Photography",t:"Shrine",s:"Street photography",src:"media/p-street-shrine.jpg",ar:"1200/800"},
+ {c:"Design",t:"Infographic",s:"Editorial layout",src:"media/d-infographic.jpg",ar:"628/1200"}
+];
+const grids=[];
 const lb=document.getElementById('lb'),lbin=document.getElementById('lbin'),lbcap=document.getElementById('lbcap');
-let cur=0,lastFocus=null;
-const show=i=>{cur=(i+shown.length)%shown.length;const w=shown[cur];lbcap.innerHTML=`<b>${w.t}</b> <span style="opacity:.75">${w.s}</span>`;lbin.innerHTML=isV(w.src)?`<video src="${w.src}" poster="${w.src.replace('.mp4','.jpg')}" controls autoplay playsinline></video>`:`<img src="${w.src}" alt="${w.t}, ${w.s}">`;};
-const openLB=i=>{lastFocus=document.activeElement;for(const v of wEl.querySelectorAll('video'))v.pause();lb.hidden=false;document.body.style.overflow='hidden';show(i);document.getElementById('lbx').focus();};
+let cur=0,curList=works,lastFocus=null;
+const show=i=>{cur=(i+curList.length)%curList.length;const w=curList[cur];lbcap.innerHTML=`<b>${w.t}</b> <span style="opacity:.75">${w.s}</span>`;lbin.innerHTML=isV(w.src)?`<video src="${w.src}" poster="${w.src.replace('.mp4','.jpg')}" controls autoplay playsinline></video>`:`<img src="${w.src}" alt="${w.t}, ${w.s}">`;};
+const openLB=(list,i)=>{lastFocus=document.activeElement;for(const v of document.querySelectorAll('.works video,#reelvid'))v.pause();curList=list;lb.hidden=false;document.body.style.overflow='hidden';show(i);document.getElementById('lbx').focus();};
 const closeLB=()=>{lb.hidden=true;lbin.innerHTML='';document.body.style.overflow='';if(lastFocus)lastFocus.focus();};
-wEl.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openLB(+c.dataset.i);});
-wEl.addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openLB(+c.dataset.i);}});
+const makeGrid=(el,chipsEl,all)=>{
+  const g={list:all};
+  const draw=f=>{g.list=all.filter(w=>f==='all'||w.c===f);el.innerHTML=g.list.map((w,i)=>`<figure class="card rv" style="--i:${i%4}" data-i="${i}" tabindex="0" role="button" aria-label="Open ${w.t}, ${w.s}">${frame(w,w.t)}<figcaption><b>${w.t}</b><span>${w.s}</span></figcaption></figure>`).join('');if(vio)for(const v of el.querySelectorAll('video'))vio.observe(v);};
+  draw('all');
+  for(const b of chipsEl.querySelectorAll('.chip'))b.addEventListener('click',()=>{for(const o of chipsEl.querySelectorAll('.chip'))o.setAttribute('aria-pressed',o===b);draw(b.dataset.f);for(const c of el.querySelectorAll('.rv'))c.classList.add('on');});
+  el.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openLB(g.list,+c.dataset.i);});
+  el.addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openLB(g.list,+c.dataset.i);}});
+  grids.push(g);
+};
+makeGrid(document.getElementById('works'),document.getElementById('wchips'),works);
+makeGrid(document.getElementById('pworks'),document.getElementById('pchips'),personal);
 document.getElementById('lbx').addEventListener('click',closeLB);
 document.getElementById('lbp').addEventListener('click',()=>show(cur-1));
 document.getElementById('lbn').addEventListener('click',()=>show(cur+1));
 lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbin)closeLB();});
 addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')closeLB();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
+const reelvid=document.getElementById('reelvid');
+if(vio&&reelvid)vio.observe(reelvid);
+document.getElementById('reelplay').addEventListener('click',()=>openLB([{t:'Short film',s:'Shot and edited by Francois',src:'media/v-shortfilm.mp4'}],0));
 
-const personal=[
- ['Photography','Candid and portrait','Portrait sessions'],['Photography','Infrastructure','Japan'],['Photography','#QuezonDuan','Rally, 2022'],['Photography','Food photography','Culinary'],['Photography','Singapore','Photo log'],
- ['Video','Kalye Bayani','Game trailer, thesis'],['Video','“Duwag”','Music video'],['Video','8BitDo controller','Product shoot'],['Video','Test flight','DJI Mini 3 test shoot'],['Video','Vertical reels','Content creation'],
- ['GFX','Conyo Cups','Coffee brand'],['GFX','It’s Sweet Dough','Donut brand'],['GFX','Graphic designs','Personal work']
-];
-document.getElementById('plist').innerHTML=personal.map(p=>`<div class="pi rv"><em>${p[0]}</em><b>${p[1]}</b><span>${p[2]}</span></div>`).join('');
-
+const dmci=[{t:'5.5 Flash Deal',s:'DMCI Homes promo',src:'media/d-avb-flash.jpg',ar:'4/5'},{t:'Rainy Day Couple Retreat',s:'DMCI Homes promo',src:'media/d-avb-couple.jpg',ar:'4/5'}];
 const brands=['Autobrush','Barrière','Bartesian','Batch','Bearaby','BelliWelli','Cane Masters','Cattasaurus','Everdries','Galileo Camps','Imagitime','Lando','Loop','Miracle Made','Natural Dog Company','Painting to Gogh','Pela','Pretty Tasty Tea','Q3 Advisors','Reactive Outdoor','Royo Bread','SideKick','Small Wonder','Smokeshow','The Flatpack Company','The Uzzle','Velora','VYV','Waterboy'];
 document.getElementById('clientlist').innerHTML=`<div class="rv client"><h3>Goodo Studios</h3><p class="mut">Seattle-based creative studio. Video editor and graphic designer, June 2025 to present. Brands I’ve edited and designed for:</p><div class="brands">${brands.map(b=>`<span>${b}</span>`).join('')}</div></div>`+
-`<div class="rv client"><h3>DMCI Homes</h3><p class="mut">Marketing department. Junior multimedia artist, November 2024 to May 2025.</p><div class="trio">${[{t:'Graphic designs',a:'s'},{t:'Vacation reels',a:'r'},{t:'Ad videos',a:'r'}].map(w=>`<figure>${frame({a:w.a,src:''},'')}<figcaption>${w.t}</figcaption></figure>`).join('')}</div></div>`;
+`<div class="rv client"><h3>DMCI Homes</h3><p class="mut">Marketing department. Junior multimedia artist, November 2024 to May 2025. Promo graphics for Alta Vista:</p><div class="trio" style="grid-template-columns:repeat(2,minmax(0,1fr))" id="dmci">${dmci.map((w,i)=>`<figure class="card" data-i="${i}" tabindex="0" role="button" aria-label="Open ${w.t}">${frame(w,'')}<figcaption>${w.t}</figcaption></figure>`).join('')}</div></div>`;
+{const d=document.getElementById('dmci');d.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openLB(dmci,+c.dataset.i);});}
 
 const xp=[
  ['Jun 2025 – now','Goodo Studios','Video editor and graphic designer, Seattle client work'],
