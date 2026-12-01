@@ -937,7 +937,7 @@ body.mopen{overflow:hidden}
   <div class="wrap rv">
     <div class="sticker"><div>Open for<br>work<small>Remote · PH</small></div></div>
     <svg class="dd dd-crown draw" aria-hidden="true"><use href="#d-crown"/></svg>
-    <h2 class="distress wave" aria-label="Let's work together" title="Click me"><span class="red wl1" aria-hidden="true"><span class="wv" style="--d:0"><span class="wi">L</span></span><span class="wv" style="--d:1"><span class="wi">e</span></span><span class="wv" style="--d:2"><span class="wi">t</span></span><span class="wv" style="--d:3"><span class="wi">'</span></span><span class="wv" style="--d:4"><span class="wi">s</span></span><span class="wv" style="--d:5"><span class="wi">&nbsp;</span></span><span class="wv" style="--d:6"><span class="wi">w</span></span><span class="wv" style="--d:7"><span class="wi">o</span></span><span class="wv" style="--d:8"><span class="wi">r</span></span><span class="wv" style="--d:9"><span class="wi">k</span></span></span><span class="wl2" aria-hidden="true"><span class="wv" style="--d:10"><span class="wi">t</span></span><span class="wv" style="--d:11"><span class="wi">o</span></span><span class="wv" style="--d:12"><span class="wi">g</span></span><span class="wv" style="--d:13"><span class="wi">e</span></span><span class="wv" style="--d:14"><span class="wi">t</span></span><span class="wv" style="--d:15"><span class="wi">h</span></span><span class="wv" style="--d:16"><span class="wi">e</span></span><span class="wv" style="--d:17"><span class="wi">r</span></span></span></h2><span class="whint" aria-hidden="true">psst, hover or tap the letters</span>
+    <h2 class="distress" aria-label="Let's work together"><span class="red wl1" aria-hidden="true"><span class="wv" style="--d:0"><span class="wi">L</span></span><span class="wv" style="--d:1"><span class="wi">e</span></span><span class="wv" style="--d:2"><span class="wi">t</span></span><span class="wv" style="--d:3"><span class="wi">'</span></span><span class="wv" style="--d:4"><span class="wi">s</span></span><span class="wv" style="--d:5"><span class="wi">&nbsp;</span></span><span class="wv" style="--d:6"><span class="wi">w</span></span><span class="wv" style="--d:7"><span class="wi">o</span></span><span class="wv" style="--d:8"><span class="wi">r</span></span><span class="wv" style="--d:9"><span class="wi">k</span></span></span><span class="wl2" aria-hidden="true"><span class="wv" style="--d:10"><span class="wi">t</span></span><span class="wv" style="--d:11"><span class="wi">o</span></span><span class="wv" style="--d:12"><span class="wi">g</span></span><span class="wv" style="--d:13"><span class="wi">e</span></span><span class="wv" style="--d:14"><span class="wi">t</span></span><span class="wv" style="--d:15"><span class="wi">h</span></span><span class="wv" style="--d:16"><span class="wi">e</span></span><span class="wv" style="--d:17"><span class="wi">r</span></span></span></h2>
     <p class="sub">Ads, edits, motion and design for brands and creators. Send a brief and I'll get back within a day.</p>
     <div class="cta"><a class="btn" href="mailto:francoisranola15@gmail.com">Email me</a><a class="btn dark" href="tel:+639997153077" style="border:1.5px solid rgba(255,255,255,.4)">+63 999 715 3077</a></div>
   </div>
@@ -1056,17 +1056,7 @@ if(!rm){
 const cio=('IntersectionObserver' in window)?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){cio.unobserve(e.target);const b=e.target,txt=b.textContent,n=parseInt(txt),suf=txt.replace(/[0-9]/g,'');if(rm||!n)return;const t0=performance.now(),d=n>1000?900:1300,from=n>1000?n-30:0;const st=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(from+(n-from)*(1-(1-k)**3));b.textContent=v+suf;if(k<1)requestAnimationFrame(st);};requestAnimationFrame(st);}},{threshold:.6}):null;
 if(cio)for(const b of document.querySelectorAll('.fact b'))cio.observe(b);
 // contact wave start when visible
-const wv=document.querySelector('.wave');const wls=[...wv.querySelectorAll('.wv')];
-if(rm){wv.classList.add('in');for(const l of wls)l.classList.add('done');}
-const wio=('IntersectionObserver' in window)?new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)wv.classList.add('in');wv.classList.toggle('go2',e.isIntersecting&&!rm);}},{threshold:.3}):null;if(wio)wio.observe(wv);else wv.classList.add('in');
-if(!rm){
-  for(const l of wls){l.addEventListener('pointerenter',()=>{if(l.classList.contains('boom'))return;l.classList.remove('pop');void l.offsetWidth;l.classList.add('pop');});
-    l.addEventListener('animationend',e=>{if(e.animationName==='wdrop')l.classList.add('done');if(e.animationName==='wpop')l.classList.remove('pop');if(e.animationName==='wboom')l.classList.remove('boom');});}
-  const sec=document.getElementById('contact');
-  sec.addEventListener('pointermove',e=>{for(const l of wls){const r=l.getBoundingClientRect();const dx=r.left+r.width/2-e.clientX,dy=r.top+r.height/2-e.clientY,d=Math.hypot(dx,dy),R=220;if(d<R){const k=1-d/R;l.style.translate=`${(dx/d||0)*k*26}px ${(dy/d||0)*k*26}px`;l.style.scale=String(1+k*.22);}else{l.style.translate='';l.style.scale='';}}});
-  sec.addEventListener('pointerleave',()=>{for(const l of wls){l.style.translate='';l.style.scale='';}});
-  wv.addEventListener('click',()=>{for(const l of wls){l.style.setProperty('--bx',(Math.random()*2-1)*260+'px');l.style.setProperty('--by',(Math.random()*-1.2-.2)*200+'px');l.style.setProperty('--br',(Math.random()*2-1)*180+'deg');l.classList.remove('pop','boom');void l.offsetWidth;l.classList.add('boom');}});
-}
+
 
 
 /* ===== richer js ===== */
