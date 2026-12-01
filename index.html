@@ -663,7 +663,7 @@ a.yt{text-decoration:none;color:#fff}
 .mfoot{margin-top:28px;color:var(--grey);font-size:14px}
 body.mopen{overflow:hidden}
 @media(max-width:700px){.burger{display:block}.nav .btn{display:none}}
-.cmgrid:not(.photos) .cmitem:has(.slot[style*="16/9"]){grid-column:span 2}
+.cmgrid:not(.photos) .cmitem:has(.slot[style*="16/9"]),.cmgrid:not(.photos) .cmitem:has(.slot[style*="3/2"]){grid-column:span 2}
 
 .vrow{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
 .vstack{display:grid;gap:16px}
@@ -1010,8 +1010,8 @@ const C={
   {k:'gm',t:'Motion Graphics',ar:'9/16',kind:'v',cls:'redbg',list:[{t:'Sans, Black Friday 35% off bundle',src:'media/goodo/mg-01.mp4'},{t:'Sans, $140 off split-screen',src:'media/goodo/mg-02.mp4'},{t:'Sans, cover every corner',src:'media/goodo/mg-03.mp4'},{t:'Sans, water purifier reveal',src:'media/goodo/mg-04.mp4'},{t:'Sans, purifier feature carousel',src:'media/goodo/mg-05.mp4'},{t:'Sans, quietest air purifier',src:'media/goodo/mg-06.mp4'}]}]},
 
  dmci:{co:'DMCI Homes',items:[
-  {k:'dv',t:'Video Ads',ar:'9/16',kind:'v',cls:'redbg',list:[{t:'Solmera Coast, getaway with friends',href:'https://www.facebook.com/share/r/1E4PN2d8HZ/',thumb:'media/dmci/reel-01.jpg'},{t:'Solmera Coast, a romantic escape',href:'https://www.facebook.com/share/r/18t9FUKNe8/',thumb:'media/dmci/reel-02.jpg'},{t:'Solmera Coast, discover San Juan',href:'https://www.facebook.com/share/r/1CmhXDipDg/',thumb:'media/dmci/reel-03.jpg'}]},
-  {k:'dg',t:'Graphic Design',ar:'4/5',kind:'i',cls:'light',list:[{t:'5.5 Flash Deal promo',src:'media/dmci/gfx-01.jpg'},{t:'Rainy Day Couple Retreat, version 1',src:'media/dmci/gfx-02.jpg'},{t:'Rainy Day Couple Retreat, version 2',src:'media/dmci/gfx-03.jpg'}]}]}
+  {k:'dv',t:'Video Ads',ar:'9/16',kind:'v',cls:'redbg',list:[{t:'Solmera Coast, getaway with friends',href:'https://www.facebook.com/share/r/1E4PN2d8HZ/',thumb:'media/dmci/reel-01.jpg'},{t:'Solmera Coast, a romantic escape',href:'https://www.facebook.com/share/r/18t9FUKNe8/',thumb:'media/dmci/reel-02.jpg'},{t:'Solmera Coast, discover San Juan',href:'https://www.facebook.com/share/r/1CmhXDipDg/',thumb:'media/dmci/reel-03.jpg'},{t:'Stories of Home, 25th anniversary teaser',src:'media/dmci/vid-soh.mp4'},{t:'The Erin Heights, video ad',src:'media/dmci/vid-erin.mp4',ar:'4/5'}]},
+  {k:'dg',t:'Graphic Design',ar:'4/5',kind:'i',cls:'light',list:[{t:'5.5 Flash Deal promo',src:'media/dmci/gfx-01.jpg'},{t:'Rainy Day Couple Retreat, version 1',src:'media/dmci/gfx-02.jpg'},{t:'Rainy Day Couple Retreat, version 2',src:'media/dmci/gfx-03.jpg'},{t:'Move into your new home, RFO promo',src:'media/dmci/gfx-04.jpg',ar:'1/1'},{t:'25 Years journey, e-newsletter banner',src:'media/dmci/gfx-05.jpg',ar:'3/2'}]}]}
 };
 const icon=(kind,cls)=>`<span class="ic${kind==='i'?' img':''}"${cls==='redbg'&&kind==='v'?' style="background:#0e0e0e"':''}></span>`;
 const fill=(it,x)=>x.src?(kind=>kind==='v'?`<video src="${x.src}" poster="${x.src.replace('.mp4','.jpg')}" muted loop playsinline preload="none"></video>`:`<img src="${x.src}" alt="${x.t}" loading="lazy">`)(it.kind):'';
