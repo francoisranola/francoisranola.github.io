@@ -674,6 +674,39 @@ body.mopen{overflow:hidden}
 .vcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vlocal.playing .ytshade,.vlocal.playing>div,.vlocal.playing .badge{display:none}
 @media(max-width:700px){.vrow{grid-template-columns:minmax(0,1fr)}}
+
+.uxcs{background:var(--ink);color:var(--w)}
+.cscard{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;border:1.5px solid rgba(255,255,255,.14);background:var(--ink2);padding:clamp(14px,2vw,24px)}
+@media(max-width:860px){.cscard{grid-template-columns:minmax(0,1fr)}}
+.csshot{display:block;background:#fff;color:#151515;text-decoration:none;border-radius:10px;overflow:hidden}
+.csshot:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.csbar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid #e6e6e6}
+.csbar i{width:9px;height:9px;border-radius:50%;background:#d9d9d9}
+.csbar span{margin-left:10px;font:500 12px "Inter Tight",sans-serif;color:#666;background:#f1f1f1;padding:3px 10px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cshero{padding:16px 18px 20px}
+.csnav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.csnav b{display:flex;align-items:center;gap:8px;font:800 16px "Inter Tight",sans-serif;color:#00703C}
+.csnav img{width:30px;height:30px}
+.csnav em{font:700 11px "Inter Tight",sans-serif;font-style:normal;border:1.5px solid #151515;border-radius:99px;padding:3px 9px}
+.cshero h4{margin:14px 0 12px;font:900 clamp(22px,2.6vw,34px)/.95 "Inter Tight",sans-serif;letter-spacing:-.02em;color:#151515}
+.csgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px}
+.csgrid figure{margin:0;border:1.5px solid #151515;border-radius:12px;overflow:hidden;background:#f4f4f2;aspect-ratio:3/4;position:relative}
+.csgrid img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.csshot:hover .csgrid img{transform:scale(1.05)}
+.csgrid figcaption{position:absolute;left:6px;bottom:6px;font:700 11px "Inter Tight",sans-serif;background:#00703C;color:#fff;padding:3px 8px;border-radius:99px}
+.csinfo{display:flex;flex-direction:column;gap:16px}
+.csmeta{margin:0;font:700 13px "Inter Tight",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.csinfo h3{margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:.95;text-transform:uppercase}
+.csinfo p.csdesc{margin:0;color:#c9c5be;line-height:1.6}
+.cstags{display:flex;flex-wrap:wrap;gap:8px}
+.cstags span{font:700 12px "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:.05em;border:1.5px solid rgba(255,255,255,.3);padding:6px 12px}
+.csbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.csbtn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;font:700 14px "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;border:1.5px solid var(--w);color:var(--w);transition:background .2s,color .2s}
+.csbtn:hover{background:var(--w);color:var(--ink)}
+.csbtn.red{background:var(--red);border-color:var(--red);color:var(--ink)}
+.csbtn.red:hover{background:var(--w);border-color:var(--w)}
+.csbtn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.csgrid img{transition:none}}
 </style>
 </head>
 <body>
@@ -693,12 +726,12 @@ body.mopen{overflow:hidden}
 
 <header class="nav" id="nav"><div class="wrap">
   <a class="logo" href="#top">FRANCOIS<b>.</b></a>
-  <nav aria-label="Sections"><a href="#about">About</a><a href="#work">Experience</a><a href="#video">Video+</a><a href="#design">Graphic Design</a><a href="#photo">Photography</a><a href="#travel">Travel Diaries</a><a href="#creator">Content Creation</a></nav>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#work">Experience</a><a href="#video">Video+</a><a href="#design">Graphic Design</a><a href="#uiux">UI/UX</a><a href="#photo">Photography</a><a href="#travel">Travel Diaries</a><a href="#creator">Content Creation</a></nav>
   <a class="btn" href="#contact">Learn more</a>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i><i></i></button>
 </div></header>
 
-<div class="mmenu" id="mmenu" hidden><nav aria-label="Menu"><a href="#about" style="--i:0"><span>01</span>About</a><a href="#work" style="--i:1"><span>02</span>Experience</a><a href="#video" style="--i:2"><span>03</span>Video+</a><a href="#design" style="--i:3"><span>04</span>Graphic Design</a><a href="#photo" style="--i:4"><span>05</span>Photography</a><a href="#travel" style="--i:5"><span>06</span>Travel Diaries</a><a href="#creator" style="--i:6"><span>07</span>Content Creation</a><a href="#contact" style="--i:7"><span>08</span>Let's talk</a></nav><p class="mfoot">francoisranola15@gmail.com</p></div>
+<div class="mmenu" id="mmenu" hidden><nav aria-label="Menu"><a href="#about" style="--i:0"><span>01</span>About</a><a href="#work" style="--i:1"><span>02</span>Experience</a><a href="#video" style="--i:2"><span>03</span>Video+</a><a href="#design" style="--i:3"><span>04</span>Graphic Design</a><a href="#uiux" style="--i:4"><span>05</span>UI/UX</a><a href="#photo" style="--i:5"><span>06</span>Photography</a><a href="#travel" style="--i:6"><span>07</span>Travel Diaries</a><a href="#creator" style="--i:7"><span>08</span>Content Creation</a><a href="#contact" style="--i:8"><span>09</span>Let's talk</a></nav><p class="mfoot">francoisranola15@gmail.com</p></div>
 <main id="top">
 <section class="band hero">
   <div class="bgword" aria-hidden="true"><div>EDIT · DESIGN · SHOOT · EDIT · DESIGN · SHOOT · </div><div>EDIT · DESIGN · SHOOT · EDIT · DESIGN · SHOOT · </div></div>
@@ -863,13 +896,50 @@ body.mopen{overflow:hidden}
     </div>
     <div class="gwall" id="gwall"></div>
   </div>
+  <div class="tear bot" data-c="#0e0e0e"></div>
+</section>
+
+<section class="band uxcs" id="uiux">
+  <div class="wrap">
+    <p class="eyebrow rv"><span>03</span> Built to be used</p>
+    <div class="shead rv">
+      <div>
+        <h2 class="distress">UI/UX <span class="hl">case study</span></h2>
+      </div>
+      <p>Brand, web and app design, from a school-project mockup to a live, clickable site.</p>
+    </div>
+    <article class="cscard rv">
+      <a class="csshot" href="https://francoisranola.github.io/conyo-cups/" target="_blank" rel="noopener" aria-label="Open the Conyo Cups live site in a new tab">
+        <div class="csbar" aria-hidden="true"><i></i><i></i><i></i><span>francoisranola.github.io/conyo-cups</span></div>
+        <div class="cshero">
+          <div class="csnav"><b><img src="media/conyo/logo.webp" alt="" width="30" height="30">Conyo Cups</b><em>Cart (0)</em></div>
+          <h4>Pick your cup.<br>Skip the pila.</h4>
+          <div class="csgrid">
+            <figure><img src="media/conyo/matcha.webp" alt="Iced matcha latte" loading="lazy"><figcaption>₱145</figcaption></figure>
+            <figure><img src="media/conyo/ensaymada.webp" alt="Ensaymada" loading="lazy"></figure>
+            <figure><img src="media/conyo/caramel.webp" alt="Iced caramel macchiato" loading="lazy"></figure>
+          </div>
+        </div>
+      </a>
+      <div class="csinfo">
+        <p class="csmeta">Coffee brand · 2023, redesigned 2026</p>
+        <h3>Conyo Cups</h3>
+        <p class="csdesc">A playful coffee brand for the conyo crowd. I took my school-project mockup and redesigned it into a menu-first website with a full mobile ordering flow: pick a drink, customise it, check out and get your order.</p>
+        <div class="cstags"><span>Brand identity</span><span>Web design</span><span>Mobile UX</span></div>
+        <div class="csbtns">
+          <a class="csbtn red" href="https://francoisranola.github.io/conyo-cups/" target="_blank" rel="noopener">View live site ↗</a>
+          <a class="csbtn" href="https://francoisranola.github.io/conyo-cups/case-study.html" target="_blank" rel="noopener">Read case study ↗</a>
+        </div>
+      </div>
+    </article>
+  </div>
   <div class="tear bot" data-c="#ff2d2d"></div>
 </section>
 
 <section class="band pv" id="photo">
   <div class="flash" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="eyebrow rv"><span>03</span> Behind the camera</p>
+    <p class="eyebrow rv"><span>04</span> Behind the camera</p>
     <div class="shead rv">
       <div>
         <h2 class="distress">Photo<span class="hl">graphy</span></h2>
@@ -885,7 +955,7 @@ body.mopen{overflow:hidden}
 <section class="band japan" id="travel">
   <div class="wrap">
     <div class="shead rv">
-      <div><p class="eyebrow rv"><span>04</span> Out of office</p><h2 class="distress">Travel <span class="hl">diaries</span></h2><p class="jpsub">Photo diaries · Japan, Singapore and Baguio</p></div>
+      <div><p class="eyebrow rv"><span>05</span> Out of office</p><h2 class="distress">Travel <span class="hl">diaries</span></h2><p class="jpsub">Photo diaries · Japan, Singapore and Baguio</p></div>
       <p>Trips I shot, graded and edited myself. Open a collection for the full set, or play the video.</p>
     </div>
     <button class="opencoll jcover rv" data-k="jp" aria-label="Open the Japan 2026 collection, 18 photos">
@@ -935,7 +1005,7 @@ body.mopen{overflow:hidden}
 <section class="band creator" id="creator">
   <div class="crgrid" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="eyebrow rv"><span>05</span> Off the clock</p>
+    <p class="eyebrow rv"><span>06</span> Off the clock</p>
     <div class="shead rv">
       <div>
         <h2 class="distress">Content <span class="hl">creation</span></h2>
